@@ -1,0 +1,72 @@
+<body>
+  <h2 class="section-title">Rooms</h2>
+
+  <section class="create-card">
+    <form [formGroup]="form" (ngSubmit)="create()">
+      <div class="row">
+        <label>Número</label>
+        <input formControlName="number" placeholder="101" />
+      </div>
+      <div class="row">
+        <label>Tipo</label>
+        <select formControlName="type">
+          <option value="single">Single</option>
+          <option value="double">Double</option>
+          <option value="deluxe">Deluxe</option>
+        </select>
+      </div>
+      <button class="btn" [disabled]="form.invalid || loading()">
+        <span *ngIf="!loading()">➕ Crear</span>
+        <span *ngIf="loading()">⏳ Creando...</span>
+      </button>
+      <span class="error" *ngIf="error()">{{ error() }}</span>
+      <span class="ok" *ngIf="ok()">Habitación creada exitosamente</span>
+    </form>
+  </section>
+
+  <section class="list-card" *ngIf="rooms().length; else empty">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Tipo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of rooms()">
+          <td><strong>{{ r.number }}</strong></td>
+          <td>
+            <span class="status-badge" [ngClass]="{
+              'status-available': r.type === 'single',
+              'status-occupied': r.type === 'double',
+              'status-maintenance': r.type === 'deluxe'
+            }">
+              {{ r.type }}
+            </span>
+          </td>
+          <td>
+            <span *ngIf="r.status" class="status-badge" [ngClass]="{
+              'status-available': r.status === 'available',
+              'status-occupied': r.status === 'occupied',
+              'status-maintenance': r.status === 'maintenance'
+            }">
+              {{ r.status }}
+            </span>
+            <span *ngIf="!r.status" class="muted">—</span>
+          </td>
+          <td>
+            <button class="btn btn-danger" (click)="delete(r)" [disabled]="loading()">
+              🗑️ Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <ng-template #empty>
+    <p class="muted">No hay habitaciones todavía.</p>
+  </ng-template>
+</body>

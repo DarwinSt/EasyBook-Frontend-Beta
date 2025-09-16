@@ -1,0 +1,329 @@
+/* Variables de colores y estilos base */
+:root {
+  --primary: #03A6A1;
+  --secondary: #FFE3BB;
+  --accent: #FFA673;
+  --highlight: #FF4F0F;
+  --text-dark: #2c3e50;
+  --text-light: #f8f9fa;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f7f9;
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Animaciones personalizadas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Estilos del encabezado */
+.app-header {
+  background: linear-gradient(135deg, var(--primary) 0%, #038a86 100%);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 100;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.brand a {
+  color: var(--text-light);
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: var(--transition);
+}
+
+.brand a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--secondary);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.brand a:hover {
+  color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.brand a:hover::after {
+  width: 100%;
+}
+
+.main-nav {
+  display: flex;
+  margin-left: 2rem;
+  gap: 0.5rem;
+}
+
+.main-nav a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.main-nav a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.main-nav a:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.main-nav a:hover::before {
+  left: 100%;
+}
+
+.main-nav a.active {
+  background-color: var(--highlight);
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 79, 15, 0.4);
+}
+
+.main-nav a.active:hover {
+  background-color: #e6460d;
+  transform: translateY(-2px) scale(1.05);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.user {
+  color: var(--text-light);
+  margin-right: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  font-weight: 500;
+  animation: slideIn 0.5s ease-out;
+  transition: var(--transition);
+}
+
+.user:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn {
+  background: var(--highlight);
+  color: rgb(0, 0, 0);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 4px 6px rgba(255, 79, 15, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: translateX(-100%);
+}
+
+.btn:hover {
+  background: #e6460d;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(255, 79, 15, 0.4);
+}
+
+.btn:hover::before {
+  animation: shine 0.8s ease;
+}
+
+.btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(255, 79, 15, 0.4);
+}
+
+.container {
+  flex: 1;
+  padding: 2rem;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Estilos para el dashboard */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, var(--primary) 0%, #02c5bf 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.8s ease-out;
+}
+
+.user-info {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  animation: slideIn 0.6s ease-out;
+}
+
+.user-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.user-info li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+}
+
+.user-info li:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-weight: 600;
+  min-width: 100px;
+  color: var(--primary);
+}
+
+.api-info {
+  background-color: white;
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  animation: fadeIn 1s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .app-header {
+    flex-wrap: wrap;
+    padding: 1rem;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    margin: 1rem 0 0 0;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .user {
+    margin: 0.5rem 0;
+    text-align: center;
+  }
+}

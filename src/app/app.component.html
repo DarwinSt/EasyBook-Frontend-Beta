@@ -1,0 +1,29 @@
+<header class="app-header">
+  <div class="brand"><a routerLink="/">EasyBook</a></div>
+
+  <nav class="main-nav" *ngIf="auth.isLoggedIn()">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
+    <a routerLink="/rooms" routerLinkActive="active">Rooms</a>
+    <a routerLink="/inventory" routerLinkActive="active">Inventory</a>
+    <a routerLink="/incidents" routerLinkActive="active">Incidents</a>
+    <a routerLink="/stays" routerLinkActive="active">Stays</a>
+    <a *ngIf="auth.currentUser()?.role==='ADMIN'" routerLink="/users" routerLinkActive="active">Users</a>
+    <a routerLink="/account/password" routerLinkActive="active">Mi contraseña</a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="auth.isLoggedIn(); else loginLink">
+    <span class="user">{{ auth.currentUser()?.fullName }} ({{ auth.currentUser()?.role }})</span>
+    <button class="btn" (click)="logout()">Salir</button>
+  </ng-container>
+  <ng-template #loginLink>
+    <a class="btn" routerLink="/login">Ingresar</a>
+  </ng-template>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<body></body>
